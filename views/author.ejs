@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/main.css" />
+    <link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.js"
+      integrity="sha512-EqIdUTUWB1cbXz6G2hy/WxW+S/Rlvxj2KGwNXDATKQIvhamAbwBwgQ8Vgq9ON+utM01mZqGMZ7owHpsLQpHgvg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <title>Portfolio</title>
+  </head>
+
+  <body>
+    <div class="frame">
+      <div class="main_frame">
+        <!-- LEFT FRAME -->
+        <div class="left_frame">
+          <div class="left_1">
+            <div class="left_1_img">
+              <img src="images/profile.png" alt="" />
+            </div>
+            <div class="left_1_name"><%= user.name %></div>
+            <div class="left_1_pro"><%= user.profession %></div>
+            <div class="left_1_icons">
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/1.svg" class="icon_1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/2.svg" class="icon_1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/3.svg" class="icon_1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/4.svg" class="icon_1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/5.svg" class="icon_1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/6.svg" class="icon_1" />
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="marginer"></div>
+          <div class="left_2">
+            <div class="left_info">
+              <span class="info_1">Age:</span>
+              <span class="info_2"><%= user.age %></span>
+            </div>
+            <div class="left_info">
+              <span class="info_1">Residence:</span>
+              <span class="info_2"><%= user.residence %></span>
+            </div>
+            <div class="left_info">
+              <span class="info_1">Freelance:</span>
+              <span class="info_3"><%= user.freelance %></span>
+            </div>
+            <div class="left_info">
+              <span class="info_1">Address:</span>
+              <span class="info_2"><%= user.adress %></span>
+            </div>
+          </div>
+          <div class="marginer"></div>
+          <div class="left_3">          
+  <h3 class="sec_title">Languages</h3>
+  <% user.languages.forEach(function (lang, i) { %>
+    <div class="skill_row">
+      <div class="skill_text">
+        <span><%= lang %></span>
+        <span><%= user.languages_level[i] %>%</span>
+      </div>
+      <div class="bar">
+        <div class="bar_fill" style="width: <%= user.languages_level[i] %>%"></div>
+      </div>
+    </div><% }) %>
+          </div>
+          <div class="marginer"></div>
+          <div class="left_4">
+  <h3 class="sec_title">Skills</h3>
+  <% user.skills.forEach(function (skill, i) { %>
+    <div class="skill_row">
+      <div class="skill_text">
+        <span><%= skill %></span>
+        <span><%= user.skills_level[i] %>%</span>
+      </div>
+      <div class="bar">
+        <div class="bar_fill" style="width: <%= user.skills_level[i] %>%"></div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+          <div class="marginer"></div>
+         <div class="left_5">
+  <h3 class="sec_title">Extra Skills</h3>
+  <% user.extra_skills.forEach(function (item) { %>
+    <div class="extra_row">
+      <i class="fa-regular fa-clone"></i>
+      <span><%= item %></span>
+    </div>
+  <% }) %>
+</div>
+          <div class="marginer"></div>
+        </div>
+        <!-- MID FRAME -->
+        <div class="midd_frame">
+          <div class="hero">
+             <!-- Bezak shakllar -->
+    <span class="shape circle yellow pos1"></span>
+    <span class="shape circle green pos2"></span>
+    <span class="shape square yellow pos3"></span>
+    <span class="shape square blue pos4"></span>
+    <span class="shape circle yellow pos5"></span>
+    <span class="shape circle green pos6"></span>
+    <svg class="shape pos7" width="12" height="11" viewBox="0 0 12 11">
+      <polygon points="6,1 11,10 1,10" fill="none" stroke="#ff3b30" stroke-width="1.5" />
+    </svg>
+    <div class="hero_text">
+      <h1 class="hero_title">Doctor neurologists in OHSU Hospital</h1>
+      <p class="hero_desc"><%= user.about_me %></p>
+      <a href="#" class="hire_btn">HIRE ME <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <img class="hero_img" src="images/hero.png" alt="" />
+  </div>
+  <div class="services">
+    <div class="servis_1">
+      <span class="servis_title">My Services</span>
+      <span class="servis_text"><%=user.service_desc %></span>
+    </div>
+    <div class="servis_2">
+      <div class="box_1">
+         <img class="service_icon" src="icon/web.svg" alt="" />
+           <span class="service_name">Web Development</span>
+           <span class="service_sub">Blog, E-Commerce</span>
+      </div>
+       <div class="box_1">
+         <img class="service_icon" src="icon/illustration.svg" alt="" />
+           <span class="service_name">UI/UX Design</span>
+           <span class="service_sub">Mobile App, Website Design</span>
+      </div>
+       <div class="box_1">
+         <img class="service_icon" src="icon/micro.svg" alt="" />
+           <span class="service_name">Sound Design</span>
+           <span class="service_sub">Voice Over, Beat Making</span>
+      </div>
+       <div class="box_1">
+         <img class="service_icon" src="icon/game.svg" alt="" />
+           <span class="service_name">Game Design</span>
+           <span class="service_sub">Character Design, Props & Objects</span>
+      </div>
+       <div class="box_1">
+         <img class="service_icon" src="icon/camera.svg" alt="" />
+           <span class="service_name">Photography</span>
+           <span class="service_sub">Portrait, Product Photography</span>
+      </div>
+       <div class="box_1">
+           <span class="service_name">Advertising</span>
+           <span class="service_sub">Lorem ipsum dolor sit amet ipsum dolor sit amet consectetur adipisicing elit.</span>
+           <a href="#" class="order_link">ORDER NOW <i class="fa-solid fa-angle-right"></i></a>
+      </div>
+    </div>
+  </div>
+        </div>
+        <!-- RIGHT FRAME -->
+        <div class="right_frame">
+          <div class="theme_btn">
+    <i class="fa-solid fa-moon"></i>
+  </div>
+  <!-- MENU -->
+   <div class="right_menu">
+    <a href="#" class="menu_btn active" data-tooltip="Home">
+      <i class="fa-solid fa-house"></i>
+    </a>
+    <a href="#" class="menu_btn" data-tooltip="Resume">
+      <i class="fa-solid fa-file-code"></i>
+    </a>
+    <a href="#" class="menu_btn" data-tooltip="Education">
+      <i class="fa-solid fa-user-graduate"></i>
+    </a>
+    <a href="#" class="menu_btn" data-tooltip="Portfolio">
+      <i class="fa-solid fa-briefcase"></i>
+    </a>
+    <a href="#" class="menu_btn" data-tooltip="Blog">
+      <i class="fa-solid fa-newspaper"></i>
+    </a>
+    <a href="#" class="menu_btn" data-tooltip="Contact">
+      <i class="fa-solid fa-comment"></i>
+    </a>
+  </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
