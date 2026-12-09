@@ -86,13 +86,26 @@ console.log("TRAIN AREA!");
 // console.log(countLetter("e", "web developmant"));
 
 // TASK B
-function countNumber(word) {
-  let count = 0;
-  for (const raqam of word) {
-    if (raqam >= "0" && raqam <= "9") {
-      count++;
-    }
-  }
-  return count;
+// function countNumber(word) {
+//   let count = 0;
+//   for (const raqam of word) {
+//     if (raqam >= "0" && raqam <= "9") {
+//       count++;
+//     }
+//   }
+//   return count;
+// }
+// console.log(countNumber("web13de656vel6pma9nt"));
+
+// TASK C
+function checkContent(text1, text2) {
+  if (text1.length !== text2.length) return false;
+
+  const a = text1.split("").sort().join("");
+  const b = text2.split("").sort().join("");
+
+  return a === b;
 }
-console.log(countNumber("web13de656vel6pma9nt"));
+
+console.log(checkContent("mitA13", "31Atim"));
+console.log(checkContent("mitA13", "32Atim"));
