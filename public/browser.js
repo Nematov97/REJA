@@ -1,5 +1,5 @@
 console.log("FrontEnd JS ishga tushdi");
-// const { response } = require("../app");
+
 function itemTemplate(item) {
   return `<li
   class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
@@ -44,7 +44,7 @@ document.addEventListener("click", function (e) {
         .post("/delete-item", { id: e.target.getAttribute("data-id") })
         .then((response) => {
           console.log(response.data);
-          e.target.parentElement.remove();
+          e.target.parentElement.parentElement.remove();
         })
         .catch((err) => {
           console.log("Itimos qaytadan harakat qiling!");
