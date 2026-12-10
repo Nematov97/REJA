@@ -1,3 +1,5 @@
+const moment = require("moment");
+
 console.log("TRAIN AREA!");
 // console.log("Jack Ma maslahatlari");
 // const list = [
@@ -98,14 +100,67 @@ console.log("TRAIN AREA!");
 // console.log(countNumber("web13de656vel6pma9nt"));
 
 // TASK C
-function checkContent(text1, text2) {
-  if (text1.length !== text2.length) return false;
+// function checkContent(text1, text2) {
+//   if (text1.length !== text2.length) return false;
 
-  const a = text1.split("").sort().join("");
-  const b = text2.split("").sort().join("");
+//   const a = text1.split("").sort().join("");
+//   const b = text2.split("").sort().join("");
 
-  return a === b;
+//   return a === b;
+// }
+
+// console.log(checkContent("mitA13", "31Atim"));
+// console.log(checkContent("mitA13", "32Atim"));
+
+// TASK D
+
+// const time = moment().format("HH:mm");
+
+class Shop {
+  constructor(kitob, daftar, qalam) {
+    this.kitob = kitob;
+    this.daftar = daftar;
+    this.qalam = qalam;
+  }
+  vaqt() {
+    return moment().format("HH:mm");
+  }
+  qoldiq() {
+    const time = moment().format("HH:mm");
+
+    console.log(
+      `Soat ${this.vaqt()}da dokonda ${this.kitob} ta kitob, ${this.daftar} ta daftar va ${this.qalam} ta qalam qoldi`,
+    );
+  }
+  sotish(nomi, soni) {
+    if (this[nomi] === undefined) {
+      console.log("Bunday mahsulot mavjud emas");
+      return this;
+    } else if (soni > this[nomi]) {
+      console.log("Qoldiq yetarli emas");
+      return this;
+    } else {
+      this[nomi] -= soni;
+
+      console.log(`Soat ${this.vaqt()} da ${soni} ta ${nomi} sotildi`);
+      return this;
+    }
+  }
+  qabul(nomi, soni) {
+    if (this[nomi] === undefined) {
+      console.log("Bunday mahsulot mavjud emas");
+      return this;
+    } else {
+      this[nomi] += soni;
+
+      console.log(`Soat ${this.vaqt()} da ${soni} ta ${nomi} qabul qilindi.`);
+      return this;
+    }
+  }
 }
+const shop1 = new Shop(3, 2, 3);
 
-console.log(checkContent("mitA13", "31Atim"));
-console.log(checkContent("mitA13", "32Atim"));
+// shop1.sotish("qalam", 1);
+// shop1.qabul("kitob", 2);
+// shop1.qoldiq();
+shop1.sotish("qalam", 1).qabul("kitob", 2).qoldiq();
